@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Lumen — a clean, modern online calculator.">
+<title>Lumen Calculator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--text:#f3f6ff;--muted:#8996b0;--accent:#91a2ff;--line:rgba(160,180,225,.13);--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:"Manrope",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);background:radial-gradient(ellipse at 50% -10%,#26365c 0,#121d35 38%,var(--bg) 75%);display:grid;place-items:center;padding:28px 16px}
+.wrap{width:min(100%,880px)}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:34px;height:34px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:rotate(-8deg)}.mark i{display:block;border-radius:4px;background:#9aaaff}.mark i:nth-child(2){opacity:.7;transform:translateY(4px)}.mark i:nth-child(3){opacity:.5;transform:translateY(-3px)}.mark i:nth-child(4){background:#56d7cb}
+.brand strong{display:block;font:800 15px var(--display);letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.16em;margin-top:2px}
+.status{display:flex;align-items:center;gap:8px;color:#a6b3ca;font-size:9px;letter-spacing:.13em;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#54d5b4;box-shadow:0 0 12px #54d5b477}
+.intro{margin-bottom:22px}.eyebrow{color:#a2b1ff;font-size:9px;letter-spacing:.15em;font-weight:700;margin:0 0 10px}.intro h1{font:700 clamp(30px,5vw,43px)/1.1 var(--display);letter-spacing:-.05em;margin:0}.intro h1 span{color:#9eaeff}.intro p:last-child{font-size:13px;color:var(--muted);margin:10px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.8fr);gap:16px}
+.panel{background:rgba(20,30,51,.9);border:1px solid var(--line);border-radius:17px;box-shadow:0 24px 65px #0003;backdrop-filter:blur(15px)}
+.calc{padding:21px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.kicker{font-size:8px;font-weight:700;letter-spacing:.14em;color:#8291b0}.heading h2{font:700 18px var(--display);margin:4px 0 0}
+.icon{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:#b9c5fa;background:#202d49;font-size:20px;cursor:pointer}.icon:hover{background:#304061}
+.display{padding:16px 18px 12px;border-radius:12px;background:linear-gradient(140deg,#0a1121,#111c33);border:1px solid var(--line);min-height:154px}
+.display-top,.display-bottom{display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:.12em;color:#7c8aa7;font-weight:700}.live{color:#6bd8bf}.live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#6bd8bf;margin:0 6px 1px 0}
+.expr{font:400 clamp(19px,3vw,25px) var(--mono);color:#bdc9e0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:39px;margin-top:16px}
+.resultline{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:45px}.equals{color:#667796;font:17px var(--mono)}output{font:600 clamp(28px,4vw,37px) var(--display);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90%}
+.display-bottom{margin-top:8px;font-size:7px;color:#657491}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:58px;gap:8px;margin-top:13px}
+.key{border:1px solid #ffffff0d;border-radius:10px;color:#e7edfb;background:linear-gradient(145deg,#263550,#1c2941);font:600 17px var(--display);cursor:pointer;box-shadow:0 3px 0 #0002;transition:.14s}
+.key:hover{background:#344565;border-color:#9aafff44}.key:active{transform:translateY(2px);box-shadow:none}.key:focus-visible,.icon:focus-visible,.clearhistory:focus-visible{outline:2px solid #a9b5ff;outline-offset:3px}
+.fn{background:#26344f;color:#c0ccef;font-size:14px}.op{background:#293963;color:#c3ceff;font-size:21px}.danger{background:#492c43;color:#ff9eaf;font-size:13px}.go{grid-column:span 2;background:linear-gradient(110deg,#aab6ff,#8094ff);color:#111a34;border:0;font-size:14px;font-weight:800}
+.side{padding:21px 17px;display:flex;flex-direction:column;min-height:100%}.count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:6px;color:#a9b6ff;background:#91a2ff20;font:11px var(--mono);margin-left:6px}
+.clearhistory{border:0;background:transparent;color:#9eafff;font-size:11px;cursor:pointer;padding:7px}.clearhistory:hover{background:#91a2ff18;border-radius:6px}
+.history{flex:1;min-height:240px}.empty{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#8090ad}.emptyico{width:45px;height:45px;border:1px solid var(--line);border-radius:13px;display:grid;place-items:center;color:#9eafff;font:23px var(--mono);margin-bottom:12px}.empty strong{color:#dce4f5;font-size:12px}.empty p{font-size:10px;line-height:1.6;max-width:160px}
+.item{width:100%;display:block;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 8px;cursor:pointer}.item:hover{background:#91a2ff12;border-radius:8px}.item span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .old{font:10px var(--mono);color:#91a0bc}.item .new{font:600 16px var(--display);color:#e5ebfa;margin-top:5px}
+.note{margin-top:12px;padding:11px 9px;border-radius:8px;background:#0b122433;color:#8492ad;font-size:9px;line-height:1.5}
+footer{display:flex;justify-content:space-between;color:#687691;font-size:8px;font-weight:700;letter-spacing:.12em;padding:20px 2px 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.side{min-height:190px}.history{min-height:110px}.empty{min-height:135px}.intro{margin-bottom:19px}}
+@media(max-width:390px){.calc{padding:14px}.keys{gap:6px;grid-auto-rows:53px}.display{padding:14px 12px}.status{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>LUMEN</strong><small>CALCULATOR STUDIO</small></span></div><div class="status"><i class="dot"></i> ONLINE CALCULATOR</div></header>
+<section class="intro"><p class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</p><h1>Numbers, <span>made simple.</span></h1><p>A calm space for quick calculations. No clutter, just the answer.</p></section>
+<div class="layout">
+<section class="panel calc" aria-label="Calculator">
+<div class="heading"><div><div class="kicker">YOUR WORKSPACE</div><h2>Calculator</h2></div><button class="icon" id="clear" title="Clear calculator" aria-label="Clear calculator">↺</button></div>
+<div class="display" aria-live="polite"><div class="display-top"><span id="label">CURRENT EXPRESSION</span><span class="live">LIVE</span></div><div class="expr" id="expr">0</div><div class="resultline"><span class="equals">=</span><output id="result">0</output></div><div class="display-bottom"><span id="hint">Type or tap to begin</span><span>KEYBOARD ENABLED</span></div></div>
+<div class="keys" id="keys">
+<button class="key danger" data-k="AC" type="button">AC</button><button class="key fn" data-k="paren" type="button">( )</button><button class="key fn" data-k="percent" type="button">%</button><button class="key op" data-k="/" type="button">÷</button>
+<button class="key" data-k="7" type="button">7</button><button class="key" data-k="8" type="button">8</button><button class="key" data-k="9" type="button">9</button><button class="key op" data-k="*" type="button">×</button>
+<button class="key" data-k="4" type="button">4</button><button class="key" data-k="5" type="button">5</button><button class="key" data-k="6" type="button">6</button><button class="key op" data-k="-" type="button">−</button>
+<button class="key" data-k="1" type="button">1</button><button class="key" data-k="2" type="button">2</button><button class="key" data-k="3" type="button">3</button><button class="key op" data-k="+" type="button">+</button>
+<button class="key fn" data-k="sign" type="button">±</button><button class="key" data-k="0" type="button">0</button><button class="key" data-k="." type="button">.</button><button class="key fn" data-k="back" type="button" aria-label="Backspace">⌫</button>
+<button class="key fn" data-k="^" type="button">xʸ</button><button class="key fn" data-k="00" type="button">00</button><button class="key go" data-k="=" type="button">Calculate&nbsp; ↗</button>
+</div>
+<div class="display-bottom" style="margin-top:14px"><span>BUILT FOR CLARITY</span><span>ESC CLEAR · ENTER CALCULATE</span></div>
+</section>
+<aside class="panel side" aria-label="Calculation history"><div class="heading"><div><div class="kicker">YOUR RECENT WORK</div><h2>History <span class="count" id="count">0</span></h2></div><button class="clearhistory" id="clear-history">Clear</button></div><div class="history" id="history"><div class="empty"><div class="emptyico">↳</div><strong>No calculations yet</strong><p>Your recent results will appear here.</p></div></div><div class="note">ⓘ &nbsp;History stays in this browser session.</div></aside>
+</div>
+<footer><span>© <span id="year"></span> LUMEN CALCULATOR</span><span>MADE FOR EVERYDAY MOMENTS ✳</span></footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  let input = "";
+  let calculated = false;
+  let records = [];
+  $("year").textContent = new Date().getFullYear();
+
+  function tokenize(source) {
+    if (!source || source.length > 160) throw Error("Enter a shorter expression.");
+    const tokens = [];
+    let i = 0;
+    while (i < source.length) {
+      if (/\s/.test(source[i])) { i++; continue; }
+      const number = source.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+      if (number) {
+        const n = Number(number[0]);
+        if (!Number.isFinite(n)) throw Error("Number is too large.");
+        tokens.push({ type: "number", value: n });
+        i += number[0].length;
+      } else if ("+-*/^()%".includes(source[i])) {
+        tokens.push({ type: source[i], value: source[i] });
+        i++;
+      } else throw Error("Unsupported character.");
+    }
+    return tokens;
+  }
+
+  function evaluate(source) {
+    const tokens = tokenize(source);
+    let position = 0;
+    const peek = () => tokens[position]?.type;
+    const take = (type) => {
+      if (peek() !== type) throw Error("Incomplete expression.");
+      return tokens[position++];
+    };
+    const safe = (value) => {
+      if (!Number.isFinite(value) || Math.abs(value) > 1e100) throw Error("Result is out of range.");
+      return value;
+    };
+
+    function primary() {
+      if (peek() === "number") return take("number").value;
+      if (peek() === "(") {
+        take("(");
+        const value = addSub();
+        take(")");
+        return value;
+      }
+      throw Error("Enter a number.");
+    }
+    function postfix() {
+      let value = primary();
+      while (peek() === "%") { take("%"); value = safe(value / 100); }
+      return value;
+    }
+    function power() {
+      const value = postfix();
+      if (peek() === "^") { take("^"); return safe(value ** unary()); }
+      return value;
+    }
+    function unary() {
+      if (peek() === "+") { take("+"); return unary(); }
+      if (peek() === "-") { take("-"); return -unary(); }
+      return power();
+    }
+    function multiply() {
+      let value = unary();
+      while (peek() === "*" || peek() === "/") {
+        const op = tokens[position++].type;
+        const right = unary();
+        if (op === "/" && right === 0) throw Error("Cannot divide by zero.");
+        value = safe(op === "*" ? value * right : value / right);
+      }
+      return value;
+    }
+    function addSub() {
+      let value = multiply();
+      while (peek() === "+" || peek() === "-") {
+        const op = tokens[position++].type;
+        const right = multiply();
+        value = safe(op === "+" ? value + right : value - right);
+      }
+      return value;
+    }
+    if (!tokens.length) throw Error("Enter an expression.");
+    const result = addSub();
+    if (position !== tokens.length) throw Error("Check the expression.");
+    return safe(result);
+  }
+
+  const format = (value) => {
+    if (value === 0 || Object.is(value, -0)) return "0";
+    if (Number.isInteger(value) && Math.abs(value) < 1e15) return String(value);
+    return Number(value.toPrecision(12)).toString();
+  };
+  const pretty = (value) => value.replace(/\*/g, " × ").replace(/\//g, " ÷ ")
+    .replace(/\+/g, " + ").replace(/-/g, " − ").replace(/\^/g, " ^ ")
+    .replace(/\s+/g, " ").trim();
+
+  function refresh() {
+    $("expr").textContent = input ? pretty(input) : "0";
+    if (!input) {
+      $("result").textContent = "0";
+      $("hint").textContent = "Type or tap to begin";
+      return;
+    }
+    try {
+      $("result").textContent = format(evaluate(input));
+      $("hint").textContent = "Live result preview";
+    } catch (error) {
+      $("result").textContent = "—";
+      $("hint").textContent = error.message;
+    }
+  }
+
+  function append(value) {
+    if (calculated) {
+      if (!["+", "-", "*", "/", "^"].includes(value)) input = "";
+      calculated = false;
+    }
+    if (["+", "-", "*", "/", "^"].includes(value)) {
+      if (!input) { if (value === "-") input = "-"; }
+      else if (/[+\-*/^]$/.test(input)) {
+        if (value === "-" && !input.endsWith("-")) input += value;
+        else input = input.replace(/[+\-*/^]+$/, "") + value;
+      } else input += value;
+    } else if (value === ".") {
+      const current = input.split(/[+\-*/^()%()]/).pop() || "";
+      if (current.includes(".")) return;
+      input += current ? "." : "0.";
+    } else input += value;
+    refresh();
+  }
+
+  function toggleParenthesis() {
+    if (calculated) { input = ""; calculated = false; }
+    const opens = (input.match(/\(/g) || []).length;
+    const closes = (input.match(/\)/g) || []).length;
+    if (!input || /[+\-*/^(]$/.test(input)) input += "(";
+    else if (opens > closes) input += ")";
+    else input += "*(";
+    refresh();
+  }
+
+  function toggleSign() {
+    if (calculated) calculated = false;
+    if (!input) input = "-";
+    else if (/[+\-*/^(]$/.test(input)) input += "-";
+    else input = "(-1)*(" + input + ")";
+    refresh();
+  }
+
+  function applyPercent() {
+    if (calculated) calculated = false;
+    const match = input.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i);
+    if (match) input = input.slice(0, -match[0].length) + "(" + match[0] + "/100)";
+    else if (input.endsWith(")")) input = "(" + input + ")/100";
+    refresh();
+  }
+
+  function backspace() {
+    if (calculated) { input = ""; calculated = false; }
+    else input = input.slice(0, -1);
+    refresh();
+  }
+
+  function clear() {
+    input = "";
+    calculated = false;
+    $("label").textContent = "CURRENT EXPRESSION";
+    refresh();
+  }
+
+  function renderHistory() {
+    $("count").textContent = String(records.length);
+    $("history").replaceChildren();
+    if (!records.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = '<div class="emptyico">↳</div><strong>No calculations yet</strong><p>Your recent results will appear here.</p>';
+      $("history").append(empty);
+      return;
+    }
+    records.forEach((record) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "item";
+      const old = document.createElement("span");
+      old.className = "old";
+      old.textContent = pretty(record.expression);
+      const result = document.createElement("span");
+      result.className = "new";
+      result.textContent = "= " + record.result;
+      button.append(old, result);
+      button.addEventListener("click", () => {
+        input = record.result;
+        calculated = false;
+        $("label").textContent = "CURRENT EXPRESSION";
+        refresh();
+      });
+      $("history").append(button);
+    });
+  }
+
+  function calculate() {
+    if (!input) return;
+    try {
+      const result = format(evaluate(input));
+      records.unshift({ expression: input, result });
+      records = records.slice(0, 20);
+      calculated = true;
+      $("label").textContent = "LAST CALCULATION";
+      $("hint").textContent = "Calculation complete";
+      renderHistory();
+      $("expr").textContent = pretty(input);
+      $("result").textContent = result;
+      input = result;
+    } catch (error) {
+      $("result").textContent = "Error";
+      $("hint").textContent = error.message;
+    }
+  }
+
+  $("keys").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-k]");
+    if (!button) return;
+    const key = button.dataset.k;
+    if (key === "AC") clear();
+    else if (key === "paren") toggleParenthesis();
+    else if (key === "percent") applyPercent();
+    else if (key === "sign") toggleSign();
+    else if (key === "back") backspace();
+    else if (key === "=") calculate();
+    else append(key);
+  });
+  $("clear").addEventListener("click", clear);
+  $("clear-history").addEventListener("click", () => { records = []; renderHistory(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (/^\d$/.test(event.key) || [".", "+", "-", "*", "/", "^"].includes(event.key)) {
+      append(event.key); event.preventDefault();
+    } else if (event.key === "Enter" || event.key === "=") {
+      calculate(); event.preventDefault();
+    } else if (event.key === "Backspace") { backspace(); event.preventDefault(); }
+    else if (event.key === "Escape" || event.key === "Delete") { clear(); event.preventDefault(); }
+    else if (event.key === "(" || event.key === ")") { append(event.key); event.preventDefault(); }
+    else if (event.key === "%") { applyPercent(); event.preventDefault(); }
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
