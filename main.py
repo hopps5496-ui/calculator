@@ -7,7 +7,6 @@ import math
 import operator
 import re
 import tkinter as tk
-from tkinter import messagebox
 
 
 BG = "#0B1020"
@@ -68,7 +67,7 @@ def evaluate_expression(expression: str) -> float:
             if isinstance(node.op, ast.Pow) and abs(right) > 1000:
                 raise ValueError("The exponent is too large.")
             result = _BINARY_OPERATORS[type(node.op)](left, right)
-            if not math.isfinite(result):
+            if not isinstance(result, (int, float)) or not math.isfinite(result):
                 raise ValueError("Result is outside the supported range.")
             return result
 
@@ -174,7 +173,7 @@ class CalculatorApp:
             pad.rowconfigure(row, weight=1, uniform="calculator")
 
         buttons = [
-            [("AC", "clear"), ("( )", "paren"), ("%", "action"), ("÷", "operator")],
+            [("AC", "clear"), ("xʸ", "power"), ("%", "action"), ("÷", "operator")],
             [("7", "number"), ("8", "number"), ("9", "number"), ("×", "operator")],
             [("4", "number"), ("5", "number"), ("6", "number"), ("−", "operator")],
             [("1", "number"), ("2", "number"), ("3", "number"), ("+", "operator")],
@@ -243,8 +242,8 @@ class CalculatorApp:
             self.calculate()
         elif label == "⌫":
             self.backspace()
-        elif label == "( )":
-            self.toggle_parenthesis()
+        elif label == "xʸ":
+            self.append("**")
         elif label == "%":
             self.apply_percent()
         elif label == "±":
@@ -460,7 +459,7 @@ class CalculatorApp:
         if key == "BackSpace":
             self.backspace()
             return "break"
-        if event.char in "0123456789.+-*/()%":
+        if event.char in "0123456789.+-*/()%^":
             self._on_button(event.char)
             return "break"
         if event.char in ("x", "X"):
