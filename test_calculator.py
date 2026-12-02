@@ -17,6 +17,10 @@ class EvaluateExpressionTests(unittest.TestCase):
         self.assertEqual(evaluate_expression("10 % 3"), 1)
         self.assertEqual(evaluate_expression("2 ** 3"), 8)
 
+    def test_non_real_power_is_rejected(self):
+        with self.assertRaises(ValueError):
+            evaluate_expression("(-1) ** 0.5")
+
     def test_division_by_zero_is_reported(self):
         with self.assertRaises(ValueError):
             evaluate_expression("5 / 0")
