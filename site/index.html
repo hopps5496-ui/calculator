@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#061820">
 <meta name="description" content="Lumen — a clean, modern online calculator.">
 <title>Lumen Calculator</title>
 <style>
@@ -37,6 +37,30 @@ footer{display:flex;justify-content:space-between;color:#687691;font-size:8px;fo
 @media(max-width:700px){.layout{grid-template-columns:1fr}.side{min-height:190px}.history{min-height:110px}.empty{min-height:135px}.intro{margin-bottom:19px}}
 @media(max-width:390px){.calc{padding:14px}.keys{gap:6px;grid-auto-rows:53px}.display{padding:14px 12px}.status{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* TEAL BLUE THEME */
+:root{--bg:#061820;--panel:#102b38;--text:#eafaff;--muted:#8eabb6;--accent:#52d5d5;--line:rgba(112,207,218,.17)}
+body{background:radial-gradient(ellipse at 50% -10%,#17566a 0,#0d3342 39%,var(--bg) 78%)}
+.mark i{background:#73e5dc}.mark i:nth-child(4){background:#31b9d6}
+.status{color:#aed0d5}.dot{background:#54e0c2;box-shadow:0 0 12px #54e0c277}
+.eyebrow{color:#65d9df}.intro h1 span{color:#66dce2}
+.panel{background:rgba(13,42,55,.92);border-color:var(--line)}
+.kicker{color:#8db5bf}
+.icon{color:#9ee9e7;background:#163e4c}.icon:hover{background:#20586a}
+.display{background:linear-gradient(140deg,#071c27,#0c2b3a);border-color:var(--line)}
+.display-top,.display-bottom{color:#82a4b1}.live{color:#62e0c6}.live:before{background:#62e0c6}
+.expr{color:#c4e0e7}.equals{color:#6a96a5}
+.key{background:linear-gradient(145deg,#1c4655,#153644);color:#e8faff}
+.key:hover{background:#24596a;border-color:#61d9dc66}
+.key:focus-visible,.icon:focus-visible,.clearhistory:focus-visible{outline-color:#71e4df}
+.fn{background:#174353;color:#b8e8ea}.op{background:#155065;color:#b7f3f0}
+.danger{background:#493342;color:#ffb2c0}
+.go{background:linear-gradient(110deg,#68e5d2,#46bdd7);color:#06232d}
+.count{color:#75e1df;background:#52d5d520}
+.clearhistory{color:#6fe0de}.clearhistory:hover{background:#52d5d518}
+.emptyico{color:#72e0dd}.item:hover{background:#52d5d512}.item .old{color:#9bb9c1}
+.note{background:#071b2433;color:#8eabb6}
+
 </style>
 </head>
 <body>
